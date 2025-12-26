@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформа для поиска и бронирования мест в коворкингах</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">CoworkingSpace</h1>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('home')">Главная</a>
+                <a href="#" onclick="showSection('coworkings')">Коворкинги</a>
+                <span id="auth-links">
+                    <a href="#" onclick="showSection('login')">Вход</a>
+                    <a href="#" onclick="showSection('register')">Регистрация</a>
+                </span>
+                <span id="user-links" style="display: none;">
+                    <a href="#" onclick="showSection('my-bookings')">Мои бронирования</a>
+                    <a href="#" onclick="showSection('admin')" id="admin-link" style="display: none;">Админ-панель</a>
+                    <a href="#" onclick="logout()">Выход</a>
+                    <span id="user-name"></span>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Главная страница -->
+        <section id="home" class="section active">
+            <h2>Добро пожаловать!</h2>
+            <p>Найдите идеальное рабочее пространство для ваших нужд</p>
+            <button onclick="showSection('coworkings')" class="btn-primary">Найти коворкинг</button>
+        </section>
+
+        <!-- Вход -->
+        <section id="login" class="section">
+            <div class="form-container">
+                <h2>Вход</h2>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Пароль" required>
+                    <button type="submit" class="btn-primary">Войти</button>
+                </form>
+                <p>Нет аккаунта? <a href="#" onclick="showSection('register')">Зарегистрируйтесь</a></p>
+            </div>
+        </section>
+
+        <!-- Регистрация -->
+        <section id="register" class="section">
+            <div class="form-container">
+                <h2>Регистрация</h2>
+                <form id="register-form">
+                    <input type="text" id="register-name" placeholder="Имя" required>
+                    <input type="email" id="register-email" placeholder="Email" required>
+                    <input type="password" id="register-password" placeholder="Пароль" required>
+                    <button type="submit" class="btn-primary">Зарегистрироваться</button>
+                </form>
+                <p>Уже есть аккаунт? <a href="#" onclick="showSection('login')">Войдите</a></p>
+            </div>
+        </section>
+
+        <!-- Список коворкингов -->
+        <section id="coworkings" class="section">
+            <h2>Коворкинги</h2>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Поиск по названию, адресу или описанию...">
+                <button onclick="searchCoworkings()" class="btn-primary">Поиск</button>
+            </div>
+            <div id="coworkings-list" class="coworkings-grid"></div>
+        </section>
+
+        <!-- Детали коворкинга -->
+        <section id="coworking-details" class="section">
+            <h2 id="coworking-details-title"></h2>
+            <div id="coworking-details-content"></div>
+            <button onclick="showSection('coworkings')" class="btn-secondary">Назад</button>
+        </section>
+
+        <!-- Бронирование -->
+        <section id="booking" class="section">
+            <h2>Бронирование</h2>
+            <div class="form-container">
+                <form id="booking-form">
+                    <input type="datetime-local" id="booking-start" required>
+                    <input type="datetime-local" id="booking-end" required>
+                    <button type="submit" class="btn-primary">Забронировать</button>
+                </form>
+                <div id="seat-map-container"></div>
+            </div>
+        </section>
+
+        <!-- Мои бронирования -->
+        <section id="my-bookings" class="section">
+            <h2>Мои бронирования</h2>
+            <div id="bookings-list"></div>
+        </section>
+
+        <!-- Админ-панель -->
+        <section id="admin" class="section">
+            <h2>Админ-панель</h2>
+            <div class="admin-tabs">
+                <button onclick="showAdminTab('coworkings', this)" class="tab-btn active">Управление коворкингами</button>
+                <button onclick="showAdminTab('bookings', this)" class="tab-btn">Все бронирования</button>
+            </div>
+            
+            <div id="admin-coworkings" class="admin-tab-content">
+                <button onclick="showCreateCoworkingForm()" class="btn-primary">Создать коворкинг</button>
+                <div id="admin-coworkings-list"></div>
+            </div>
+            
+            <div id="admin-bookings" class="admin-tab-content" style="display: none;">
+                <div id="admin-bookings-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+
